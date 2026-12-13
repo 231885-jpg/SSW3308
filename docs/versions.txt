@@ -1,0 +1,7 @@
+Recorded by setup.sh on 2026-12-13 18:30 +08
+
+PHP 8.4.28 (cli) (built: Nov 17 2026 20:29:32) (NTS)
+Composer version 2.11.4 2026-12-09 16:36:26
+Laravel Framework 12.77.0
+mysql  Ver 26.7.0 for macos15 on x86_64 (MySQL Community Server - GPL)
+node v26.15.0, npm 11.21.3
