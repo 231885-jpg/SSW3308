@@ -1,0 +1,17 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\EventPageTest
+  ✓ event list returns 200                                               0.05s  
+  ✓ known event detail returns 200
+  ✓ unknown event detail returns friendly 404
+  ✓ non numeric event id returns 404
+  ✓ invalid registration redirects back with errors                      0.01s  
+  ✓ valid registration shows confirmation
+  ✓ confirmation without a registration redirects home
+  ✓ user input is escaped in blade output
+
+  Tests:    9 passed (33 assertions)
+  Duration: 0.10s
+

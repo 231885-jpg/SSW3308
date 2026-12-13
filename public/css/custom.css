@@ -1,0 +1,39 @@
+/* Campus Events Portal — small additions Bootstrap utilities cannot express clearly. */
+:root {
+    --brand: #0b5d3b;
+    --brand-dark: #08452c;
+}
+
+.bg-brand {
+    background-color: var(--brand);
+}
+
+.btn-brand {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-hover-color: #fff;
+}
+
+/* Strong, visible keyboard focus on every interactive element. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #f0b400;
+    outline-offset: 2px;
+}
+
+.event-card .card-title {
+    min-height: 2.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
