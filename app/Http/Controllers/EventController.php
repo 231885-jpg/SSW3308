@@ -13,31 +13,22 @@ use Illuminate\View\View;
 class EventController extends Controller
 {
     /**
-     * GET / — published events, with a server-side search/category filter.
+     * GET / — published events, with a server-side filter that works without JavaScript.
      */
     public function index(Request $request): View
     {
-        $search = is_string($request->query('q')) ? mb_substr(trim($request->query('q')), 0, 100) : '';
-        $category = in_array($request->query('category'), Event::CATEGORIES, true)
-            ? $request->query('category')
-            : null;
+        $filters = Event::sanitizeFilters($request->query());
 
         $events = Event::query()
             ->published()
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($inner) use ($search) {
-                    $inner->where('title', 'like', "%{$search}%")
-                        ->orWhere('venue', 'like', "%{$search}%");
-                });
-            })
-            ->when($category, fn ($query, $value) => $query->where('category', $value))
+            ->filter($filters)
             ->orderBy('starts_at')
             ->paginate(9)
             ->withQueryString();
 
         return view('events.index', [
             'events' => $events,
-            'filters' => ['q' => $search, 'category' => $category],
+            'filters' => $filters,
             'categories' => Event::CATEGORIES,
             'registrationEvents' => $this->registrationEvents(),
         ]);

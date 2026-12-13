@@ -10,6 +10,10 @@
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
           crossorigin="anonymous">
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- Lab 5: our own ES modules, bundled by Vite (type="module" scripts are deferred). --}}
+    @vite(['resources/js/app.js'])
+    @stack('scripts')
 </head>
 <body class="d-flex flex-column min-vh-100">
 <a class="visually-hidden-focusable btn btn-light m-2 position-absolute" href="#main-content">Skip to main content</a>

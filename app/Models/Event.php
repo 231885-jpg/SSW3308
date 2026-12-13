@@ -79,6 +79,43 @@ class Event extends Model
         $query->where('status', self::STATUS_PUBLISHED);
     }
 
+    /**
+     * Keep only filter values we understand; anything else is ignored.
+     *
+     * @param  array<string, mixed>  $input
+     * @return array{q: string, category: ?string, availability: ?string}
+     */
+    public static function sanitizeFilters(array $input): array
+    {
+        $q = is_string($input['q'] ?? null) ? mb_substr(trim($input['q']), 0, 100) : '';
+        $category = in_array($input['category'] ?? null, self::CATEGORIES, true) ? $input['category'] : null;
+        $availability = in_array($input['availability'] ?? null, ['available', 'full'], true) ? $input['availability'] : null;
+
+        return ['q' => $q, 'category' => $category, 'availability' => $availability];
+    }
+
+    /**
+     * Shared by the Blade list and the JSON endpoints.
+     *
+     * @param  Builder<Event>  $query
+     * @param  array{q?: string, category?: ?string, availability?: ?string}  $filters
+     */
+    public function scopeFilter(Builder $query, array $filters): void
+    {
+        $search = $filters['q'] ?? '';
+
+        $query
+            ->when($search !== '', function (Builder $query) use ($search) {
+                $query->where(function (Builder $inner) use ($search) {
+                    $inner->where('title', 'like', "%{$search}%")
+                        ->orWhere('venue', 'like', "%{$search}%");
+                });
+            })
+            ->when($filters['category'] ?? null, fn (Builder $query, string $value) => $query->where('category', $value))
+            ->when(($filters['availability'] ?? null) === 'available', fn (Builder $query) => $query->whereColumn('registered_count', '<', 'capacity'))
+            ->when(($filters['availability'] ?? null) === 'full', fn (Builder $query) => $query->whereColumn('registered_count', '>=', 'capacity'));
+    }
+
     public function remainingCapacity(): int
     {
         return max(0, $this->capacity - $this->registered_count);

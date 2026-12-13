@@ -1,18 +1,26 @@
-# SSW3308 Campus Events Portal — Lab 4: CRUD Operations
+# SSW3308 Campus Events Portal — Labs 3–5
 
 A fictional Campus Events Portal built with Laravel 12, Blade, Bootstrap 5.3
 and MySQL 8.4. Lab 3 added routes, controllers, Blade and validation. Lab 4
 replaces the fixed PHP event array with MySQL tables, Eloquent models,
 organizer CRUD and a transaction-safe registration process.
 
-Git tags: `lab03` (server programming) and `lab04` (this laboratory).
+Git tags: `lab03`, `lab04`, `lab05` (one per laboratory; `main` = latest).
 
 ## Versions
 
 Exact versions on the development machine are in
 [`docs/versions.txt`](docs/versions.txt). Requirements: PHP 8.2+, Composer 2,
 MySQL 8.4 LTS (8.0.16+ also enforces the CHECK constraints). No Node build is
-needed yet — Bootstrap 5.3.3 is loaded from the official CDN with SRI hashes.
+needed for the CSS — Bootstrap 5.3.3 is loaded from the official CDN with SRI hashes. Node.js 20+ and npm build the JavaScript (Lab 5 onwards).
+
+## Laboratory notes
+
+- Lab 3 — Server programming: see git tag `lab03` and its README.
+- Lab 4 — CRUD and MySQL: sections below.
+- **Lab 5 — Client-side scripting: [docs/LAB05.md](docs/LAB05.md)** and [manual-test.md](manual-test.md).
+
+Test commands: `php artisan test` (PHP feature tests) and `npm test` (JavaScript tests).
 
 ## 1. Create the MySQL database and a least-privilege user (Task 1)
 
@@ -56,6 +64,8 @@ Then:
 ```bash
 php artisan migrate:status          # proves the MySQL connection works
 php artisan migrate:fresh --seed    # schema + 14 fictional events + registrations
+npm install
+npm run build                       # bundles resources/js with Vite
 php artisan serve                   # http://127.0.0.1:8000
 ```
 

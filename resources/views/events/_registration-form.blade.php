@@ -1,9 +1,9 @@
 {{--
     Shared registration form.
     Expects: $registrationEvents (Collection of published Event models), $selectedEventId (int|null).
-    Full events are disabled here for convenience; the server still rejects them.
-    Validation is done by StoreRegistrationRequest on the server; the browser
-    constraints below are only a convenience.
+    Validation is done by StoreRegistrationRequest on the server. The HTML
+    constraints stay in place; resources/js/modules/registration-form.js and
+    availability.js only add hints, counters and live seat information.
 --}}
 @if ($errors->any())
     <div class="alert alert-danger" role="alert" id="error-summary" tabindex="-1">
@@ -16,16 +16,18 @@
     </div>
 @endif
 
-<form method="POST" action="{{ route('registrations.store') }}" class="card card-body" novalidate>
+<form method="POST" action="{{ route('registrations.store') }}" class="card card-body" novalidate data-registration-form>
     @csrf
 
     <div class="row g-3">
         <div class="col-md-6">
             <label for="name" class="form-label">Full name</label>
-            <input type="text" id="name" name="name" maxlength="100" autocomplete="name" required
+            <input type="text" id="name" name="name" minlength="2" maxlength="100" autocomplete="name" required
                    value="{{ old('name') }}"
                    class="form-control @error('name') is-invalid @enderror"
-                   @error('name') aria-describedby="name-error" @enderror>
+                   aria-describedby="name-count name-hint @error('name') name-error @enderror">
+            <div id="name-count" class="form-text" data-char-count-for="name" aria-live="polite"></div>
+            <div id="name-hint" class="form-text text-danger" data-hint-for="name" aria-live="polite"></div>
             @error('name')
                 <div id="name-error" class="invalid-feedback">{{ $message }}</div>
             @enderror
@@ -36,7 +38,8 @@
             <input type="email" id="email" name="email" maxlength="255" autocomplete="email" required
                    value="{{ old('email') }}"
                    class="form-control @error('email') is-invalid @enderror"
-                   @error('email') aria-describedby="email-error" @enderror>
+                   aria-describedby="email-hint @error('email') email-error @enderror">
+            <div id="email-hint" class="form-text text-danger" data-hint-for="email" aria-live="polite"></div>
             @error('email')
                 <div id="email-error" class="invalid-feedback">{{ $message }}</div>
             @enderror
@@ -44,9 +47,9 @@
 
         <div class="col-md-6">
             <label for="event_id" class="form-label">Event</label>
-            <select id="event_id" name="event_id" required
+            <select id="event_id" name="event_id" required data-availability-select
                     class="form-select @error('event_id') is-invalid @enderror"
-                    @error('event_id') aria-describedby="event_id-error" @enderror>
+                    aria-describedby="event-availability @error('event_id') event_id-error @enderror">
                 <option value="">Choose an event…</option>
                 @foreach ($registrationEvents as $option)
                     <option value="{{ $option->id }}"
@@ -56,6 +59,7 @@
                     </option>
                 @endforeach
             </select>
+            <div id="event-availability" class="form-text" data-availability-status aria-live="polite"></div>
             @error('event_id')
                 <div id="event_id-error" class="invalid-feedback">{{ $message }}</div>
             @enderror
@@ -74,6 +78,14 @@
             @error('attendance_mode')
                 <div class="invalid-feedback d-block">{{ $message }}</div>
             @enderror
+
+            {{-- Both are visible without JavaScript; the script shows only the chosen one. --}}
+            <div class="small border-start border-3 ps-2 mt-2" data-attendance-details="in_person">
+                <strong>In person:</strong> please arrive 10 minutes early and bring your student card.
+            </div>
+            <div class="small border-start border-3 ps-2 mt-2" data-attendance-details="online">
+                <strong>Online:</strong> the meeting link is emailed to you the day before the event.
+            </div>
         </fieldset>
 
         <div class="col-12">

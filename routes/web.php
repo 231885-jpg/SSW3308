@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EventAvailabilityController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\Organizer\EventController as OrganizerEventController;
 use App\Http\Controllers\RegistrationController;
@@ -14,6 +15,11 @@ Route::get('/', [EventController::class, 'index'])
 Route::get('/events/{event}', [EventController::class, 'show'])
     ->whereNumber('event')
     ->name('events.show');
+
+// Lab 5: JSON seat availability for the registration form.
+Route::get('/events/{event}/availability', EventAvailabilityController::class)
+    ->whereNumber('event')
+    ->name('events.availability');
 
 Route::post('/registrations', [RegistrationController::class, 'store'])
     ->name('registrations.store');
