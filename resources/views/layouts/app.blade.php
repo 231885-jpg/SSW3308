@@ -32,7 +32,11 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('events.index') }}#register">Register</a>
                     </li>
-                    @yield('nav-extra')
+                    <li class="nav-item">
+                        <a class="nav-link @if (request()->routeIs('organizer.*')) active @endif"
+                           @if (request()->routeIs('organizer.*')) aria-current="page" @endif
+                           href="{{ route('organizer.events.index') }}">Organizer</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -42,6 +46,9 @@
 <main id="main-content" class="container py-4 flex-grow-1" tabindex="-1">
     @if (session('status'))
         <div class="alert alert-success" role="status">{{ session('status') }}</div>
+    @endif
+    @if (session('error'))
+        <div class="alert alert-danger" role="alert">{{ session('error') }}</div>
     @endif
 
     @yield('content')

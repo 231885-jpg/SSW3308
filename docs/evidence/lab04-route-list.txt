@@ -1,0 +1,16 @@
+
+  GET|HEAD        / ............................................................................................................................................... events.index › EventController@index
+  GET|HEAD        events/{event} .................................................................................................................................... events.show › EventController@show
+  GET|HEAD        organizer/events ............................................................................................................ organizer.events.index › Organizer\EventController@index
+  POST            organizer/events ............................................................................................................ organizer.events.store › Organizer\EventController@store
+  GET|HEAD        organizer/events/create ................................................................................................... organizer.events.create › Organizer\EventController@create
+  GET|HEAD        organizer/events/{event} ...................................................................................................... organizer.events.show › Organizer\EventController@show
+  PUT|PATCH       organizer/events/{event} .................................................................................................. organizer.events.update › Organizer\EventController@update
+  DELETE          organizer/events/{event} ................................................................................................ organizer.events.destroy › Organizer\EventController@destroy
+  GET|HEAD        organizer/events/{event}/delete .................................................................................... organizer.events.delete › Organizer\EventController@confirmDelete
+  GET|HEAD        organizer/events/{event}/edit ................................................................................................. organizer.events.edit › Organizer\EventController@edit
+  POST            registrations ..................................................................................................................... registrations.store › RegistrationController@store
+  GET|HEAD        registrations/confirmation .......................................................................................... registrations.confirmation › RegistrationController@confirmation
+
+                                                                                                                                                                                     Showing [12] routes
+

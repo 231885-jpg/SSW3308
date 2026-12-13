@@ -1,14 +1,13 @@
 <?php
 
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\Organizer\EventController as OrganizerEventController;
 use App\Http\Controllers\RegistrationController;
 use Illuminate\Support\Facades\Route;
 
 /*
-| Lab 3 routes. All request handling lives in controllers; no business
-| logic is placed in route closures.
+| Public pages (Lab 3, now backed by MySQL through Eloquent).
 */
-
 Route::get('/', [EventController::class, 'index'])
     ->name('events.index');
 
@@ -21,3 +20,15 @@ Route::post('/registrations', [RegistrationController::class, 'store'])
 
 Route::get('/registrations/confirmation', [RegistrationController::class, 'confirmation'])
     ->name('registrations.confirmation');
+
+/*
+| Organizer CRUD (Lab 4). Authentication and ownership arrive in Lab 7.
+*/
+Route::prefix('organizer')->name('organizer.')->group(function () {
+    Route::get('events/{event}/delete', [OrganizerEventController::class, 'confirmDelete'])
+        ->whereNumber('event')
+        ->name('events.delete');
+
+    Route::resource('events', OrganizerEventController::class)
+        ->where(['event' => '[0-9]+']);
+});

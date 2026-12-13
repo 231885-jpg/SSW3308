@@ -1,6 +1,7 @@
 {{--
     Shared registration form.
-    Expects: $registrationEvents (array of events), $selectedEventId (int|null).
+    Expects: $registrationEvents (Collection of published Event models), $selectedEventId (int|null).
+    Full events are disabled here for convenience; the server still rejects them.
     Validation is done by StoreRegistrationRequest on the server; the browser
     constraints below are only a convenience.
 --}}
@@ -48,9 +49,10 @@
                     @error('event_id') aria-describedby="event_id-error" @enderror>
                 <option value="">Choose an event…</option>
                 @foreach ($registrationEvents as $option)
-                    <option value="{{ $option['id'] }}"
-                        @selected((string) old('event_id', $selectedEventId) === (string) $option['id'])>
-                        {{ $option['title'] }}
+                    <option value="{{ $option->id }}"
+                        @selected((string) old('event_id', $selectedEventId) === (string) $option->id)
+                        @disabled($option->isFull())>
+                        {{ $option->title }}{{ $option->isFull() ? ' (full)' : '' }}
                     </option>
                 @endforeach
             </select>
