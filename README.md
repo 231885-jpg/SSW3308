@@ -1,11 +1,11 @@
-# SSW3308 Campus Events Portal — Labs 3–5
+# SSW3308 Campus Events Portal — Labs 3–6
 
 A fictional Campus Events Portal built with Laravel 12, Blade, Bootstrap 5.3
 and MySQL 8.4. Lab 3 added routes, controllers, Blade and validation. Lab 4
 replaces the fixed PHP event array with MySQL tables, Eloquent models,
 organizer CRUD and a transaction-safe registration process.
 
-Git tags: `lab03`, `lab04`, `lab05` (one per laboratory; `main` = latest).
+Git tags: `lab03`, `lab04`, `lab05`, `lab06` (one per laboratory; `main` = latest).
 
 ## Versions
 
@@ -18,9 +18,19 @@ needed for the CSS — Bootstrap 5.3.3 is loaded from the official CDN with SRI 
 
 - Lab 3 — Server programming: see git tag `lab03` and its README.
 - Lab 4 — CRUD and MySQL: sections below.
-- **Lab 5 — Client-side scripting: [docs/LAB05.md](docs/LAB05.md)** and [manual-test.md](manual-test.md).
+- Lab 5 — Client-side scripting: [docs/LAB05.md](docs/LAB05.md) and [manual-test.md](manual-test.md).
+- **Lab 6 — Vue 3 explorer at `/explorer`: [docs/LAB06.md](docs/LAB06.md)** (component tree, JSON contract, tests).
 
-Test commands: `php artisan test` (PHP feature tests) and `npm test` (JavaScript tests).
+Vue component tree:
+
+```
+EventExplorer (state owner)
+├── FilterPanel        → emits update:modelValue
+├── EventCard (v-for, :key="event.id")  → emits select / register
+└── RegistrationPanel  → emits registered / close
+```
+
+Test commands: `php artisan test` (PHP feature tests) and `npm test` (JavaScript + Vue tests).
 
 ## 1. Create the MySQL database and a least-privilege user (Task 1)
 
@@ -65,7 +75,7 @@ Then:
 php artisan migrate:status          # proves the MySQL connection works
 php artisan migrate:fresh --seed    # schema + 14 fictional events + registrations
 npm install
-npm run build                       # bundles resources/js with Vite
+npm run build                       # bundles resources/js (incl. Vue) with Vite
 php artisan serve                   # http://127.0.0.1:8000
 ```
 

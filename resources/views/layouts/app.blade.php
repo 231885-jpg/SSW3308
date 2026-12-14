@@ -37,6 +37,11 @@
                         <a class="nav-link" href="{{ route('events.index') }}#register">Register</a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link @if (request()->routeIs('events.explorer')) active @endif"
+                           @if (request()->routeIs('events.explorer')) aria-current="page" @endif
+                           href="{{ route('events.explorer') }}">Explorer</a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link @if (request()->routeIs('organizer.*')) active @endif"
                            @if (request()->routeIs('organizer.*')) aria-current="page" @endif
                            href="{{ route('organizer.events.index') }}">Organizer</a>

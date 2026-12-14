@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\EventAvailabilityController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventJsonController;
 use App\Http\Controllers\Organizer\EventController as OrganizerEventController;
 use App\Http\Controllers\RegistrationController;
 use Illuminate\Support\Facades\Route;
@@ -20,6 +21,13 @@ Route::get('/events/{event}', [EventController::class, 'show'])
 Route::get('/events/{event}/availability', EventAvailabilityController::class)
     ->whereNumber('event')
     ->name('events.availability');
+
+// Lab 6: Vue explorer page (Blade supplies config only) and its JSON list.
+Route::get('/explorer', [EventController::class, 'explorer'])
+    ->name('events.explorer');
+
+Route::get('/json/events', [EventJsonController::class, 'index'])
+    ->name('json.events.index');
 
 Route::post('/registrations', [RegistrationController::class, 'store'])
     ->name('registrations.store');

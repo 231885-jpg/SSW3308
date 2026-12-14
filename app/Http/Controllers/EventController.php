@@ -48,6 +48,14 @@ class EventController extends Controller
     }
 
     /**
+     * GET /explorer — Blade only hands configuration to Vue (Lab 6).
+     */
+    public function explorer(): View
+    {
+        return view('explorer', ['categories' => Event::CATEGORIES]);
+    }
+
+    /**
      * @return Collection<int, Event>
      */
     private function registrationEvents(): Collection

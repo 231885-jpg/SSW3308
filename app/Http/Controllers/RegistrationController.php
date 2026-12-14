@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreRegistrationRequest;
+use App\Http\Resources\EventResource;
 use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +24,7 @@ class RegistrationController extends Controller
      * Both run inside one database transaction with the event row locked,
      * so either both are committed or both are rolled back.
      */
-    public function store(StoreRegistrationRequest $request): RedirectResponse
+    public function store(StoreRegistrationRequest $request): RedirectResponse|JsonResponse
     {
         $data = $request->validated();
 
@@ -59,6 +61,19 @@ class RegistrationController extends Controller
             throw ValidationException::withMessages([
                 'email' => 'This email is already registered for the selected event.',
             ]);
+        }
+
+        // Lab 6: the Vue explorer posts JSON and needs JSON back (201),
+        // including the event's new seat count so it can update without a reload.
+        // Validation failures already come back as 422 JSON for these requests.
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'Registration received.',
+                'data' => [
+                    'id' => $registration->id,
+                    'event' => new EventResource(Event::query()->findOrFail($registration->event_id)),
+                ],
+            ], 201);
         }
 
         return redirect()

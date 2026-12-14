@@ -1,0 +1,60 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\EventAvailabilityTest
+  ✓ availability returns remaining seats as json                         0.09s  
+  ✓ full event reports zero remaining
+  ✓ unknown event returns json 404
+  ✓ unpublished event returns json 404
+  ✓ server side availability filter works without javascript             0.01s  
+  ✓ event cards carry data attributes for progressive filtering
+
+   PASS  Tests\Feature\EventCrudTest
+  ✓ index is paginated and keeps filters in page links                   0.01s  
+  ✓ show page lists registrations                                        0.01s  
+  ✓ valid event is created with success message                          0.01s  
+  ✓ invalid event is rejected and form is repopulated
+  ✓ registered count cannot be mass assigned
+  ✓ event can be updated
+  ✓ capacity cannot drop below seats already taken                       0.01s  
+  ✓ delete requires confirmation                                         0.01s  
+  ✓ confirmed delete removes event
+  ✓ event with registrations cannot be deleted
+  ✓ registration is saved and seat counter increases                     0.01s  
+  ✓ duplicate registration is rejected
+  ✓ same email may register for a different event                        0.01s  
+  ✓ full event rejects new registration                                  0.01s  
+  ✓ last seat can be taken                                               0.01s  
+  ✓ draft event rejects registration
+  ✓ transaction rolls back when second operation fails                   0.10s  
+  ✓ database unique index blocks duplicates even without validation
+  ✓ database foreign key blocks deleting event with registrations
+  ✓ registration for missing event is blocked by foreign key
+
+   PASS  Tests\Feature\EventJsonTest
+  ✓ explorer page mounts one vue root with configuration only            0.01s  
+  ✓ event list json is paginated and only published                      0.01s  
+  ✓ event list json supports filters                                     0.01s  
+  ✓ dates are iso 8601
+  ✓ json registration returns 201 and updated seats
+  ✓ json registration validation returns 422 with field keys
+  ✓ json registration for full event returns 422
+  ✓ json duplicate registration returns 422
+  ✓ html form registration still redirects
+
+   PASS  Tests\Feature\EventPageTest
+  ✓ event list returns 200 and shows only published events               0.01s  
+  ✓ event list can be filtered by category on the server
+  ✓ known event detail returns 200
+  ✓ unknown event detail returns friendly 404
+  ✓ unpublished event detail returns 404
+  ✓ non numeric event id returns 404
+  ✓ invalid registration redirects back with errors
+  ✓ valid registration is saved and confirmed                            0.01s  
+  ✓ confirmation without a registration redirects home
+  ✓ user input is escaped in blade output                                0.01s  
+
+  Tests:    46 passed (176 assertions)
+  Duration: 0.44s
+
